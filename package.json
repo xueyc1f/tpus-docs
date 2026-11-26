@@ -5,7 +5,7 @@
   "description": "Tpus 用户操作手册",
   "type": "module",
   "engines": {
-    "node": ">=22.22.0"
+    "node": ">=22.11.0"
   },
   "scripts": {
     "docs:dev": "vitepress dev docs --host 127.0.0.1",

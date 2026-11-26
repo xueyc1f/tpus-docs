@@ -6,7 +6,7 @@ Tpus 的公开用户操作手册，使用 VitePress 构建。内容面向使用�
 
 ## 本地开发
 
-需要 Node.js 22.22.0 或更新版本，使用 npm 和仓库中的锁文件。
+需要 Node.js 22.11.0 或更新版本，使用 npm 和仓库中的锁文件。
 
 ```sh
 git clone https://github.com/xueyc1f/tpus-docs.git

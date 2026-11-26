@@ -15,8 +15,9 @@ export default defineConfig({
     siteTitle: 'Tpus 操作手册',
     nav: [
       { text: '开始使用', link: '/guide/getting-started' },
-      { text: '账号与发布', link: '/guide/accounts' },
+      { text: '内容与发布', link: '/guide/content' },
       { text: '知识库与 AI', link: '/guide/knowledge' },
+      { text: '设置与维护', link: '/guide/settings' },
       { text: '常见问题', link: '/faq' },
     ],
     sidebar: [
@@ -24,13 +25,46 @@ export default defineConfig({
         text: '开始使用',
         items: [
           { text: '初次使用', link: '/guide/getting-started' },
+          { text: '个人资料与会员', link: '/guide/profile' },
+        ],
+      },
+      {
+        text: '账号与内容',
+        collapsed: false,
+        items: [
+          { text: '平台管理', link: '/guide/platforms' },
           { text: '添加与检查账号', link: '/guide/accounts' },
+          { text: '管理与编辑内容', link: '/guide/content' },
+        ],
+      },
+      {
+        text: '录制与发布',
+        collapsed: false,
+        items: [
+          { text: '发布脚本与录制', link: '/guide/scripts' },
+          { text: '变量与预设', link: '/guide/variables' },
           { text: '完成第一次发布', link: '/guide/publishing' },
         ],
       },
       {
         text: '知识库与 AI',
-        items: [{ text: '配置模型与导入资料', link: '/guide/knowledge' }],
+        collapsed: false,
+        items: [
+          { text: 'AI 模型配置', link: '/guide/ai-configuration' },
+          { text: '知识库与订阅', link: '/guide/knowledge' },
+          { text: 'AI 工坊与创作助手', link: '/guide/ai-studio' },
+        ],
+      },
+      {
+        text: '设置与维护',
+        collapsed: false,
+        items: [
+          { text: '设置与日常维护', link: '/guide/settings' },
+          { text: '代理与指纹', link: '/guide/proxy-fingerprint' },
+          { text: '通知与后台任务', link: '/guide/notifications' },
+          { text: '数据迁移', link: '/guide/data-transfer' },
+          { text: '连接 AI 客户端（MCP）', link: '/guide/mcp' },
+        ],
       },
       {
         text: '帮助',

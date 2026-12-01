@@ -100,4 +100,4 @@ macOS 会自动选择与当前 Tpus 应用架构一致的更新包：Intel 版�
 
 「后台任务」及设置卡片中的任务结果会显示配置测试、Pandoc 安装、更新和迁移操作的状态。任务被受理只表示已进入处理流程；发生失败时查看错误和重试入口。
 
-在「帮助与反馈」可以打开官方使用手册、官网、GitHub Issues 或 Gitee Issues。要管理模型和连接状态，打开[AI 模型配置](./ai-configuration)；要配置外部 AI 客户端连接，打开[MCP 对接](./mcp)；账号登录、通知和设备恢复分别参阅[账号管理](./accounts)、[通知与后台任务](./notifications)和[数据迁移](./data-transfer)。
+在「帮助与反馈」可以打开官方使用手册、官网，以及 `tpus-website` 仓库的 GitHub Issues 或 Gitee Issues。要管理模型和连接状态，打开[AI 模型配置](./ai-configuration)；要配置外部 AI 客户端连接，打开[MCP 对接](./mcp)；账号登录、通知和设备恢复分别参阅[账号管理](./accounts)、[通知与后台任务](./notifications)和[数据迁移](./data-transfer)。

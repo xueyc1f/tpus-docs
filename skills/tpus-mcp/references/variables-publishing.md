@@ -10,11 +10,24 @@
 
 查询和保存返回摘要，要核对具体默认值或覆盖值时在 Tpus 打开「变量与预设」。创建变量或预设的响应中断时，先查目录核对记录。
 
-## 普通发布
+## 从知识库创作到发布
 
-1. 取得内容 ID、每个目标的账号 ID 和启用脚本的 ID 与版本。需要时为各目标选择适用的 `preset_id`，将单次变量值放到 `variables.text`、`variables.files` 或 `variables.arrays`。
-2. 用 `validate_publish` 提交 `content_id` 和 `targets`。每个目标传 `account_id`、`workflow_id`，用 `workflow_version` 固定已选版本。按 `target_results` 的零基 `index` 逐项处理错误。`account_login` 先处理账号登录，`script_disabled` 按用户选择更换或启用脚本。所有目标通过后再提交原定范围。
-3. 用户授权真实发布后，用同一组参数和 `idempotency_key` 调用 `start_publish`。有任务 ID 就查询该任务。接纳响应中断且无任务 ID 时，以原键和原参数找回接纳结果。遇到 `idempotency_conflict` 时核对参数和原任务，避免换键重复提交。
+例如，用户要求「从『园艺笔记』写一篇阳台育苗文章，发布到『园艺运营』分类下的账号」。按下列流程确定目标、保存正文，再提交发布。
+
+1. 按分类指定目标时，用 `search` 传 `source="category"` 和分类名作为 `query`。当前 MCP 可查询分类摘要和账号数量。分类成员请用户在 Tpus「账号管理」按分类筛选，提供本次要用的账号名和平台，或账号 ID。直接指定账号时从第 2 步开始。
+2. 用 `list_accounts` 的 `platform_id` 和 `search` 查账号。按返回的 ID 或确切名称和平台核对目标，检查 `login_state`。遇到待检查或登录失效，按 [平台与账号](platforms-accounts.md) 处理。只对用户选定的目标准备发布。
+3. 按 [创作与素材](content.md) 用 `list_knowledge_bases` 定位知识库。用 `list_knowledge_articles` 查目录，或用 `search_knowledge` 和 `get_job` 找匹配文章。用 `get_knowledge_article` 读正文，写出注明来源的 Markdown。用 `create_content` 提交 `title`、`body`、`type="article"` 和 `state="saved"`，再用 `get_content` 回读。已有文章时从 `list_contents` 和 `get_content` 开始。
+4. 为每个账号用 `list_scripts` 查询它所属平台、内容类型相符且 `enabled=true` 的脚本。确定脚本版本后，用 `get_script_requirements` 读取必需变量。缺少变量值时，先核对默认值和适用预设。仍缺值时，请用户提供本次值。素材值使用 Tpus 托管媒体 ID。
+5. 调用 `validate_publish`，按 `target_results` 的零基 `index` 定位错误。`account_login` 先处理账号登录，`script_disabled` 按用户选择更换或启用脚本，`script_conflict` 重新读取版本。预检返回 `valid=true` 且用户已授权真实发布后，用原参数加 `idempotency_key` 调用 `start_publish`。
+6. 用返回的 `id` 作为 `task_id` 调用 `get_publish_task`，逐账号核对结果和作品证据。接纳响应中断且无任务 ID 时，以原键和原参数找回接纳结果。遇到 `idempotency_conflict` 时核对参数和原任务，避免换键重复提交。
+
+| 字段 | 从哪里取得 | 传给谁 |
+| --- | --- | --- |
+| `content_id` | `create_content.id` 或 `list_contents.items[].id` | `get_content`、`validate_publish` 和 `start_publish` |
+| `platform_id` | `list_accounts.items[].platform_id`。已知平台名时也可用 `list_platforms.items[].id` 查找 | `list_scripts`、`get_script_requirements`、`list_variable_presets` |
+| `account_id` | `list_accounts.items[].id` | 两个发布工具的 `targets[]` |
+| `workflow_id`、`workflow_version` | `list_scripts.items[].id` 和 `items[].version`，或 `get_script` 返回的 `script.id` 和 `script.version` | 两个发布工具的 `targets[]`。同一个脚本 ID 在 `get_script_requirements` 的入参名为 `script_id` |
+| `preset_id`、`variables` | 适用预设的 `id` 来自 `get_script_requirements.presets.items[]` 或 `list_variable_presets.items[]`。按 `variables[]` 返回的键和类型组织用户给出的本次值 | 两个发布工具的 `targets[]`。自定义 `settings.*` 的值放在 `variables.text`、`variables.files` 或 `variables.arrays`。系统变量由 Tpus 从内容填充 |
 
 ## 查看历史和任务结果
 

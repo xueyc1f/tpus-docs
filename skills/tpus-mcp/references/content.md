@@ -2,8 +2,8 @@
 
 ## 从知识库取材
 
-1. 用 `list_knowledge_bases` 定位知识库。知道标题或关键词时，用 `list_knowledge_articles` 在该库查找。需要按主题搜索时，用 `search_knowledge` 发起检索，再用 `get_job` 查询返回的 `job_id`。
-2. 用 `get_knowledge_article` 读取选中文章的解析正文。传入同一 `knowledge_base_id`，并用目录项的 `id` 或检索匹配项的 `article_id` 作为 `article_id`。用响应的 `next_offset` 作为下一次的 `offset` 续读所需上下文，读到末段时该字段省略。
+1. 用 `list_knowledge_bases` 按名称定位知识库，将选中条目的 `items[].id` 用作 `knowledge_base_id`。知道标题或关键词时，用 `list_knowledge_articles` 传该 ID 和 `search` 查目录。按主题查找时，用 `search_knowledge` 传该 ID 和 `query` 发起检索，再用 `get_job` 查询返回的 `job_id`。
+2. 用 `get_knowledge_article` 读取选中文章的解析正文。传入同一 `knowledge_base_id`，并用目录的 `items[].id` 或检索任务结果的 `matches[].article_id` 作为 `article_id`。用响应的 `next_offset` 作为下一次的 `offset` 续读所需上下文，读到末段时该字段省略。
 3. 按用户要求写 Markdown，注明实际使用的资料标题。优先采用工具返回的 `source_url`。该字段为空时，用知识库名、文章标题和文章 ID 标明出处。
 
 语义检索依赖向量模型和索引。索引未就绪时，可查目录并阅读已解析的正文。`result_expired=true` 时仍需检索的，可重新查询主题。用户明确要求把文本存入知识库时，用 `import_knowledge_article` 提交 `knowledge_base_id`、`title` 和纯文本 `content`，再用 `get_job` 核对保存结果。

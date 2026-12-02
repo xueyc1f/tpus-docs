@@ -4,6 +4,14 @@ Tpus 的公开用户操作手册，使用 VitePress 构建。内容面向使用�
 
 从 [手册首页](docs/index.md) 或 [初次使用](docs/guide/getting-started.md) 开始阅读。常见操作的前提、步骤、结果确认和故障处理分别放在对应章节中。
 
+## 安装 Tpus MCP Skill
+
+```sh
+npx skills add xueyc1f/tpus-docs --skill tpus-mcp
+```
+
+在本仓库的本地检出中试用时，可将 `xueyc1f/tpus-docs` 换成仓库路径。Skill 的入口和操作参考在 [skills/tpus-mcp](skills/tpus-mcp/SKILL.md)。安装后按[连接 AI 客户端](docs/guide/mcp.md#安装-tpus-mcp-skill)验证 Tpus MCP 并开始使用。
+
 ## 本地开发
 
 需要 Node.js 22.11.0 或更新版本，使用 npm 和仓库中的锁文件。
@@ -40,6 +48,7 @@ docs/
 ├── guide/                  # 操作指南
 ├── faq.md                  # 常见问题
 └── public/                 # Logo 和隔离演示环境的截图
+skills/tpus-mcp/             # Tpus 产品 MCP 的 Agent Skill
 .github/workflows/docs.yml  # 提交与 PR 构建检查
 netlify.toml                # 独立站点的 Netlify 构建配置
 ```

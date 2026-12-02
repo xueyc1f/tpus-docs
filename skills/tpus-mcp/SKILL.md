@@ -24,6 +24,7 @@ description: 在用户要求通过 Tpus 操作知识库、创作、编辑或发�
 - 从知识库取材、写文章或编辑图文和视频，读 [创作与素材](references/content.md)。要求写完后发布到指定账号或分类时，接着按 [从知识库创作到发布](references/variables-publishing.md#从知识库创作到发布) 执行。
 - 查询、创建、修改或启停平台，添加账号、重登或检查登录状态，读 [平台与账号](references/platforms-accounts.md)。
 - 创建、复制、修改、测试、启停、导入或导出脚本，读 [发布脚本](references/scripts.md)。要求录制或重录时，按 [录制、保存、测试并启用](references/scripts.md#录制保存测试并启用) 执行用户指定的步骤。
+  先到平台的作品发布页面，再开始采集，减少回放的导航步骤。
 - 配置变量和预设、预检并发布、查询历史任务，读 [变量、预设与发布结果](references/variables-publishing.md)。
 
 ## 执行和回报

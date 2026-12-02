@@ -30,8 +30,13 @@ MCP 允许的原始分享 JSON 上限为 8 MiB。超限或遇到 `script_share_s
 
 1. 用 `get_status` 核对 `capabilities.agent_recording.available`。任务含测试时也核对 `capabilities.test_script.available`。从 `list_platforms.items[].id` 取得平台 ID。用 `list_accounts` 传该 `platform_id`、`login_state="logged_in"` 和 `content_type="article"`，将所选账号的 `items[].id` 用作 `account_id`。若选定账号需登录，按 [平台与账号](platforms-accounts.md) 处理。用 `list_contents` 传标题关键词 `search` 和 `type="article"`，将选中的 `items[].id` 用作演示内容和测试文章各自的 `content_id`。用 `get_content` 核对正文、附件和封面。账号或标题匹配多条时，请用户明确选择。
 2. 调用 `start_publish_recording`，传 `platform_id`、`account_id`、演示内容的 `content_id` 和本次录制的 `idempotency_key`。可传 `script_name`。重录时先用 `get_script` 读取原稿，分别将 `script.id` 和 `script.version` 传为 `replaces_script_id` 和 `replaces_version`。
-3. 从响应取得 `recording_id`，用 `observe_publish_recording` 等待 `state="ready"`。用 `control_publish_recording` 传入同一个 `recording_id`、`action="start"` 和本次控制动作的 `idempotency_key`，再重新观察页面。按 `expires_at` 限制等待时间，会话提前结束时读取并报告结果。
-4. 每次用 `act_publish_recording` 提交一个动作。通过观察结果中的按钮或链接打开编辑器，再以 `action.kind="bind_content"` 写入冻结的演示内容。包含独立封面的文章先设置封面，再填正文。用 `observe_publish_recording` 查看与本次 `action_id` 对应的 `action.id`。动作仍为 `running` 时继续查，`succeeded` 后按最新页面继续，`failed` 时按错误处理，`needs_verification` 时先核实原动作。收到 `stale_snapshot` 时重新观察并定位控件。
+3. 从响应取得 `recording_id`，用 `observe_publish_recording` 等待 `state="ready"`。检查 `page` 是否已打开该内容类型的作品发布页面，确认编辑器可以填写或上传。把后台菜单等导航留在准备阶段，可以减少回放步骤和导航失败的风险。按 `expires_at` 限制等待时间，会话提前结束时读取并报告结果。
+   - 如果仍在账号后台，且 `capabilities.human_handoff.available=true`，请用户在本次受管浏览器打开作品发布页面。用户到达后重新观察，确认编辑器已就绪。`act_publish_recording` 要在开始采集后调用。
+   - 如果环境无法人工操作且浏览器未打开发布页面，报告当前入口和能力限制。要从发布页面开始，可在支持交互的环境中录制。
+4. 在填写作品或上传素材前，用 `control_publish_recording` 传同一 `recording_id`、`action="start"`、`handoff=false` 和本次控制动作的 `idempotency_key`，再重新观察页面。
+5. 每次用 `act_publish_recording` 提交一个动作，以 `action.kind="bind_content"` 写入冻结的演示内容。用 `observe_publish_recording` 查看与本次 `action_id` 对应的 `action.id`。动作仍为 `running` 时继续查，`succeeded` 后按最新页面继续，`failed` 时按错误处理，`needs_verification` 时先核实原动作。收到 `stale_snapshot` 时重新观察并定位控件。
+
+   **录制文章发布脚本时，请先设置封面，再填写正文。** 部分平台会自动将正文图片设为封面，将导致发布流程重放失败。需要独立上传封面时，先用 `publish.thumb` 完成封面设置，再用 `publish.markdown` 或 `publish.html` 填写正文。
 
 | 动作字段 | 从哪里取得 |
 | --- | --- |

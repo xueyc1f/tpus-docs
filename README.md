@@ -12,6 +12,8 @@ npx skills add xueyc1f/tpus-docs --skill tpus-mcp
 
 在本仓库的本地检出中试用时，可将 `xueyc1f/tpus-docs` 换成仓库路径。Skill 的入口和操作参考在 [skills/tpus-mcp](skills/tpus-mcp/SKILL.md)。安装后按[连接 AI 客户端](docs/guide/mcp.md#安装-tpus-mcp-skill)验证 Tpus MCP 并开始使用。
 
+已安装的用户可以按原安装范围更新。[更新 Tpus MCP Skill](docs/guide/mcp.md#更新-tpus-mcp-skill)
+
 ## 本地开发
 
 需要 Node.js 22.11.0 或更新版本，使用 npm 和仓库中的锁文件。

@@ -4,7 +4,7 @@ export default defineConfig({
   lang: "zh-CN",
   title: "Tpus 操作手册",
   description:
-    "从首次登录到多平台发布，了解 Tpus 的账号管理、内容编辑、脚本录制、知识库和 AI 创作。",
+    "TPUS（Task Playback Unburdening System）是一个平台中立的浏览器工作流录制、校验和回放服务。了解从首次安装、账号管理、脚本录制到多平台发布与 AI 创作的完整操作。",
   cleanUrls: true,
   lastUpdated: true,
   head: [

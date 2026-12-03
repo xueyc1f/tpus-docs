@@ -200,18 +200,18 @@ function openSearch(): void {
         <div class="tpus-hero-copy">
           <div class="tpus-hero-eyebrow">
             <span class="tpus-eyebrow-dot" aria-hidden="true" />
-            <span>Tpus 用户操作手册</span>
+            <span>TPUS · Task Playback Unburdening System</span>
             <span class="tpus-eyebrow-sep" aria-hidden="true">·</span>
-            <span>桌面应用 &amp; HTTP 服务端</span>
+            <span>桌面应用与 HTTP 服务端</span>
           </div>
 
           <h1 id="tpus-hero-title" class="tpus-hero-title">
-            内容创作与<br />
-            <span class="tpus-hero-accent">多平台发布</span>手册
+            平台中立的<br />
+            <span class="tpus-hero-accent">工作流录制与发布</span>手册
           </h1>
 
           <p class="tpus-hero-desc">
-            面向 Tpus 实际使用流程的操作指南：从首次登录、平台与账号管理、内容编辑，到发布脚本录制、知识库检索与结果核实，每一步都讲清前提、入口与异常处理。
+            TPUS（Task Playback Unburdening System）是一个平台中立的浏览器工作流录制、校验和回放服务。本手册带你从安装启动、登录平台账号、录制脚本到核实发布结果，按真实界面逐步完成每一项操作。
           </p>
 
           <div class="tpus-hero-actions">
@@ -255,8 +255,8 @@ function openSearch(): void {
 
           <div class="tpus-hero-links">
             <span class="tpus-hero-links-label">常用直达：</span>
-            <a :href="withBase('/guide/getting-started#在-mac-上选择安装包')">Mac 安装包选择</a>
-            <a :href="withBase('/guide/scripts')">录制发布脚本</a>
+            <a :href="withBase('/guide/getting-started#在-mac-上选择安装包')">Mac 安装与首次启动</a>
+            <a :href="withBase('/guide/scripts#录制脚本注意事项')">录制脚本注意事项</a>
             <a :href="withBase('/guide/mcp')">MCP 接入</a>
             <a :href="withBase('/faq')">常见问题</a>
           </div>
@@ -583,15 +583,14 @@ function openSearch(): void {
             <h2 id="tpus-notice-title" class="tpus-notice-title">阅读说明与截图声明</h2>
             <p>
               手册默认描述桌面应用操作。通过浏览器访问 HTTP
-              服务端时，涉及登录、浏览器路径和组件安装的区别会在对应页面说明。
+              服务端时，涉及部署访问验证、浏览器路径和组件安装的区别会在对应页面说明。
             </p>
             <p>
-              本文档按 2026 年 11 月 30
-              日核对的项目界面与功能编写。页面中的示例账号、内容、模型和任务用于说明操作，不代表真实发布、模型推荐或平台可用性保证。不同安装版本的入口可能存在差异，以应用提示为准。
+              文档中的示例账号、内容、模型和任务仅用于演示操作流程，不代表真实发布、模型推荐或平台可用性保证。不同安装版本的局部入口可能存在差异，以应用实际界面提示为准。
             </p>
             <p>
-              截图取自隔离的 Tpus
-              桌面窗口，使用模拟数据。截图只展示准备和管理界面，未提交平台作品，也未调用真实模型；操作正式账号前请阅读相应章节中的确认步骤。
+              截图均采自隔离数据目录的 Tpus
+              桌面窗口，使用合成数据。截图只展示管理与准备界面，未向外部平台提交作品，也未调用真实付费模型；操作正式账号前，请先阅读对应章节的确认步骤。
             </p>
           </div>
         </div>

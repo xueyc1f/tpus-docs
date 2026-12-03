@@ -9,7 +9,17 @@ export default defineConfig({
   lastUpdated: true,
   head: [
     ["link", { rel: "icon", type: "image/svg+xml", href: "/logo.svg" }],
-    ["meta", { name: "theme-color", content: "#2563eb" }],
+    [
+      "link",
+      {
+        rel: "preload",
+        href: "/fonts/sora-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossorigin: "",
+      },
+    ],
+    ["meta", { name: "theme-color", content: "#1f4eb0" }],
   ],
   themeConfig: {
     logo: { src: "/logo.svg", alt: "Tpus" },
@@ -133,5 +143,19 @@ export default defineConfig({
       message:
         '文档内容采用 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans">CC BY 4.0</a> 许可。',
     },
+  },
+  vite: {
+    plugins: [
+      {
+        name: "tpus-fix-local-search-hmr",
+        // VitePress 1.6.4 在 VPLocalSearchBox.vue 中对 '/@localSearchIndex' 注册 HMR，
+        // 搭配 Vite 6 时内置 resolveId 仅匹配 '@localSearchIndex'，补齐解析可消除开发态告警并恢复索引热更新。
+        resolveId(id) {
+          if (id === "/@localSearchIndex") {
+            return id;
+          }
+        },
+      },
+    ],
   },
 });

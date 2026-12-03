@@ -1,0 +1,242 @@
+/* ── 文档正文排版（编辑级中文操作手册阅读节奏） ── */
+.vp-doc {
+  font-size: 15px;
+  line-height: 1.78;
+  color: var(--tpus-text-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.vp-doc h1 {
+  font-size: clamp(1.65rem, 1.45rem + 0.9vw, 2.05rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+  color: var(--tpus-text-1);
+  margin-bottom: 14px;
+}
+
+.vp-doc h2 {
+  margin-top: 44px;
+  margin-bottom: 16px;
+  padding-top: 22px;
+  border-top: 1px solid var(--vp-c-divider);
+  font-size: 1.28rem;
+  font-weight: 650;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  color: var(--tpus-text-1);
+}
+
+.vp-doc h3 {
+  margin-top: 28px;
+  margin-bottom: 10px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--tpus-text-1);
+}
+
+.vp-doc p {
+  margin: 14px 0;
+  color: var(--tpus-text-2);
+}
+
+.vp-doc h1 + p {
+  font-size: 15.5px;
+  line-height: 1.76;
+  color: var(--tpus-text-2);
+}
+
+.vp-doc strong {
+  font-weight: 600;
+  color: var(--tpus-text-1);
+}
+
+/* 正文链接：清晰的品牌下划线 */
+.vp-doc a {
+  color: var(--tpus-brand);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--tpus-brand-border);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition:
+    color var(--tpus-duration-fast) ease,
+    text-decoration-color var(--tpus-duration-fast) ease;
+}
+
+.vp-doc a:hover {
+  color: var(--tpus-brand-hover);
+  text-decoration-color: var(--tpus-brand);
+}
+
+.vp-doc .header-anchor {
+  text-decoration: none;
+}
+
+/* ── 操作步骤列表：醒目的序号徽标 ── */
+.vp-doc ol {
+  list-style: none;
+  counter-reset: tpus-step;
+  padding-left: 0;
+  margin: 18px 0;
+}
+
+.vp-doc ol > li {
+  position: relative;
+  counter-increment: tpus-step;
+  padding-left: 34px;
+  margin-top: 10px;
+  color: var(--tpus-text-2);
+}
+
+.vp-doc ol > li::before {
+  content: counter(tpus-step);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background-color: var(--tpus-brand-soft);
+  border: 1px solid var(--tpus-brand-border);
+  color: var(--tpus-brand);
+  font-family: var(--tpus-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+
+.vp-doc ul {
+  padding-left: 1.25rem;
+  margin: 14px 0;
+}
+
+.vp-doc ul > li {
+  color: var(--tpus-text-2);
+  margin-top: 7px;
+}
+
+.vp-doc ul > li::marker {
+  color: var(--tpus-brand);
+}
+
+/* ── 行内代码与代码块 ── */
+.vp-doc :not(pre) > code {
+  font-size: 0.86em;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background-color: var(--tpus-surface-subtle);
+  border: 1px solid var(--tpus-border);
+  color: var(--tpus-text-1);
+}
+
+.vp-doc div[class*='language-'] {
+  border-radius: var(--tpus-radius-md);
+  border: 1px solid var(--tpus-border);
+  box-shadow: var(--tpus-shadow-xs);
+  margin: 18px 0;
+}
+
+/* ── 表格：卡片式圆角容器，独立滚动防溢出 ── */
+.vp-doc table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: 20px 0;
+  border: 1px solid var(--tpus-border);
+  border-radius: var(--tpus-radius-md);
+  background-color: var(--tpus-surface);
+  box-shadow: var(--tpus-shadow-xs);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border: none;
+  border-bottom: 1px solid var(--vp-c-divider);
+  padding: 11px 16px;
+  font-size: 13.5px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+.vp-doc th {
+  background-color: var(--tpus-surface-subtle);
+  color: var(--tpus-text-1);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+}
+
+.vp-doc tr {
+  background-color: transparent !important;
+  transition: background-color var(--tpus-duration-fast) ease;
+}
+
+.vp-doc tbody tr:hover {
+  background-color: var(--tpus-brand-soft) !important;
+}
+
+.vp-doc tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* ── Callout 提示框：左侧语义色条 ── */
+.vp-doc .custom-block {
+  border-radius: var(--tpus-radius-md);
+  border: 1px solid var(--tpus-border);
+  border-left-width: 3px;
+  padding: 16px 18px;
+  margin: 22px 0;
+  background-color: var(--tpus-surface);
+  box-shadow: var(--tpus-shadow-xs);
+}
+
+.vp-doc .custom-block.tip,
+.vp-doc .custom-block.info {
+  border-left-color: var(--tpus-brand);
+  background-color: color-mix(in srgb, var(--tpus-surface) 94%, var(--tpus-brand) 6%);
+}
+
+.vp-doc .custom-block.warning {
+  border-left-color: var(--tpus-warning);
+  background-color: color-mix(in srgb, var(--tpus-surface) 93%, var(--tpus-warning) 7%);
+}
+
+.vp-doc .custom-block.danger {
+  border-left-color: var(--tpus-danger);
+  background-color: color-mix(in srgb, var(--tpus-surface) 93%, var(--tpus-danger) 7%);
+}
+
+.vp-doc .custom-block-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 6px;
+}
+
+/* ── 正文截图：精致相框 + 悬停放大手势 ── */
+.vp-doc img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 22px 0;
+  border-radius: var(--tpus-radius-md);
+  border: 1px solid var(--tpus-border);
+  background-color: var(--tpus-surface);
+  box-shadow: var(--tpus-shadow-sm);
+  cursor: zoom-in;
+  transition:
+    transform var(--tpus-duration-base) var(--tpus-ease),
+    box-shadow var(--tpus-duration-base) var(--tpus-ease),
+    border-color var(--tpus-duration-fast) ease;
+}
+
+.vp-doc img:hover {
+  border-color: var(--tpus-brand-border);
+  box-shadow: var(--tpus-shadow-md);
+  transform: translateY(-2px);
+}

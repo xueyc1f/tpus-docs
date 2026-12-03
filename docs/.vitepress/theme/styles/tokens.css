@@ -1,0 +1,204 @@
+/* ── 本地字体：Sora（与 Tpus 桌面端保持一致，无远程字体依赖） ── */
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/sora-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Sora';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('/fonts/sora-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+
+/* ── Tpus 设计令牌与 VitePress 变量映射（亮色默认） ── */
+:root {
+  --tpus-font-sans:
+    'Sora', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont,
+    system-ui, sans-serif;
+  --tpus-font-mono:
+    ui-monospace, 'SFMono-Regular', 'JetBrains Mono', 'Fira Code', Menlo, Monaco, Consolas,
+    monospace;
+
+  /* 语义表面与文字（对齐主应用 frontend/src/index.css） */
+  --tpus-bg: #f6f7fa;
+  --tpus-surface: #ffffff;
+  --tpus-surface-subtle: #eff1f6;
+  --tpus-surface-hover: #e8ecf4;
+  --tpus-text-1: #1a1e26;
+  --tpus-text-2: #4f5768;
+  --tpus-text-3: #6b7488;
+  --tpus-border: #dde1ea;
+  --tpus-border-strong: #c8cfdc;
+
+  /* 品牌钴蓝（对齐主应用 hsl(220 70% 40%)） */
+  --tpus-brand: #1f4eb0;
+  --tpus-brand-hover: #194196;
+  --tpus-brand-active: #14367d;
+  --tpus-brand-soft: rgba(31, 78, 176, 0.08);
+  --tpus-brand-soft-strong: rgba(31, 78, 176, 0.14);
+  --tpus-brand-border: rgba(31, 78, 176, 0.24);
+
+  /* 语义提示色 */
+  --tpus-warning: #d97706;
+  --tpus-warning-soft: rgba(217, 119, 6, 0.08);
+  --tpus-warning-border: rgba(217, 119, 6, 0.28);
+  --tpus-danger: #dc2626;
+  --tpus-danger-soft: rgba(220, 38, 38, 0.08);
+  --tpus-danger-border: rgba(220, 38, 38, 0.26);
+
+  /* 层级阴影与网格纹理 */
+  --tpus-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --tpus-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --tpus-shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  --tpus-shadow-window:
+    0 24px 60px -16px rgba(15, 23, 42, 0.16), 0 8px 20px -8px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  --tpus-grid-line: rgba(31, 78, 176, 0.055);
+  --tpus-nav-glass: rgba(246, 247, 250, 0.84);
+
+  /* 圆角与动效时长 */
+  --tpus-radius-sm: 6px;
+  --tpus-radius-md: 10px;
+  --tpus-radius-lg: 14px;
+  --tpus-radius-xl: 18px;
+  --tpus-duration-fast: 140ms;
+  --tpus-duration-base: 220ms;
+  --tpus-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ── 覆盖 VitePress 内置变量 ── */
+  --vp-font-family-base: var(--tpus-font-sans);
+  --vp-font-family-mono: var(--tpus-font-mono);
+
+  --vp-c-bg: var(--tpus-bg);
+  --vp-c-bg-alt: #f0f2f7;
+  --vp-c-bg-elv: var(--tpus-surface);
+  --vp-c-bg-soft: var(--tpus-surface-subtle);
+
+  --vp-c-text-1: var(--tpus-text-1);
+  --vp-c-text-2: var(--tpus-text-2);
+  --vp-c-text-3: var(--tpus-text-3);
+
+  --vp-c-border: var(--tpus-border);
+  --vp-c-divider: #e4e8f0;
+  --vp-c-gutter: #e4e8f0;
+
+  --vp-c-brand-1: var(--tpus-brand);
+  --vp-c-brand-2: var(--tpus-brand-hover);
+  --vp-c-brand-3: var(--tpus-brand);
+  --vp-c-brand-soft: var(--tpus-brand-soft);
+
+  --vp-c-tip-1: var(--tpus-brand);
+  --vp-c-tip-2: var(--tpus-brand-hover);
+  --vp-c-tip-3: var(--tpus-brand);
+  --vp-c-tip-soft: var(--tpus-brand-soft);
+
+  --vp-c-warning-1: #b45309;
+  --vp-c-warning-soft: var(--tpus-warning-soft);
+  --vp-c-danger-1: var(--tpus-danger);
+  --vp-c-danger-soft: var(--tpus-danger-soft);
+
+  --vp-nav-height: 60px;
+  --vp-sidebar-width: 256px;
+  --vp-layout-max-width: 1440px;
+  --tpus-home-max-width: 1520px;
+}
+
+/* ── 暗色主题令牌（对齐主应用 .dark） ── */
+.dark {
+  --tpus-bg: #14171f;
+  --tpus-surface: #1b1f29;
+  --tpus-surface-subtle: #232836;
+  --tpus-surface-hover: #2a3040;
+  --tpus-text-1: #e8ebf2;
+  --tpus-text-2: #a5aec0;
+  --tpus-text-3: #7f889c;
+  --tpus-border: #2a3040;
+  --tpus-border-strong: #394156;
+
+  --tpus-brand: #558bf5;
+  --tpus-brand-hover: #6e9df8;
+  --tpus-brand-active: #3c75ea;
+  --tpus-brand-soft: rgba(85, 139, 245, 0.14);
+  --tpus-brand-soft-strong: rgba(85, 139, 245, 0.22);
+  --tpus-brand-border: rgba(85, 139, 245, 0.34);
+
+  --tpus-warning: #f59e0b;
+  --tpus-warning-soft: rgba(245, 158, 11, 0.12);
+  --tpus-warning-border: rgba(245, 158, 11, 0.32);
+  --tpus-danger: #f87171;
+  --tpus-danger-soft: rgba(248, 113, 113, 0.12);
+  --tpus-danger-border: rgba(248, 113, 113, 0.32);
+
+  --tpus-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --tpus-shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --tpus-shadow-md: 0 14px 32px -8px rgba(0, 0, 0, 0.48);
+  --tpus-shadow-window:
+    0 28px 70px -16px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --tpus-grid-line: rgba(148, 163, 184, 0.07);
+  --tpus-nav-glass: rgba(20, 23, 31, 0.84);
+
+  --vp-c-bg: var(--tpus-bg);
+  --vp-c-bg-alt: #10131a;
+  --vp-c-bg-elv: var(--tpus-surface);
+  --vp-c-bg-soft: var(--tpus-surface-subtle);
+
+  --vp-c-text-1: var(--tpus-text-1);
+  --vp-c-text-2: var(--tpus-text-2);
+  --vp-c-text-3: var(--tpus-text-3);
+
+  --vp-c-border: var(--tpus-border);
+  --vp-c-divider: #252b39;
+  --vp-c-gutter: #252b39;
+
+  --vp-c-brand-1: var(--tpus-brand);
+  --vp-c-brand-2: var(--tpus-brand-hover);
+  --vp-c-brand-3: #3b76ea;
+  --vp-c-brand-soft: var(--tpus-brand-soft);
+
+  --vp-c-tip-1: var(--tpus-brand);
+  --vp-c-tip-2: var(--tpus-brand-hover);
+  --vp-c-tip-3: #3b76ea;
+  --vp-c-tip-soft: var(--tpus-brand-soft);
+
+  --vp-c-warning-1: #fbbf24;
+}
+
+/* 全局字体抗锯齿与焦点环一致性 */
+html {
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--tpus-bg);
+  color: var(--tpus-text-1);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tpus-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

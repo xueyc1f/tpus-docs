@@ -31,6 +31,15 @@
 
 ## 查看历史和任务结果
 
-用 `list_publish_tasks` 按平台、账号、内容类型、任务状态或时间查历史，再用 `get_publish_task` 按 `task_id` 查详情。时间范围用带时区的 RFC 3339，`created_after` 包含起点，`created_before` 排除终点。查询普通发布时从返回任务中选 `test=false`。查指定账号或平台时，再按相同条件筛选详情里的 `items`。某个目标可能在 `partial_success` 的任务中成功，应用目标自身的状态判断。脚本摘要显示 `last_test.history_deleted=true` 时，可报告保留的测试结论。
+用 `list_publish_tasks` 按平台、账号、内容类型、任务状态或时间查历史，再用 `get_publish_task` 按字符串 `task_id` 查详情。用户提供数字发布记录编号时，改传正整数 `record_id`；两个查询字段必须二选一。返回的 `id` 是任务 ID，`record_id` 是发布记录编号。时间范围用带时区的 RFC 3339，`created_after` 包含起点，`created_before` 排除终点。查询普通发布时从返回任务中选 `test=false`。查指定账号或平台时，再按相同条件筛选详情里的 `items`。某个目标可能在 `partial_success` 的任务中成功，应用目标自身的状态判断。脚本摘要显示 `last_test.history_deleted=true` 时，可报告保留的测试结论。
 
 逐目标报告平台、账号、脚本版本、进度和状态。必要时结合 `current_step`、`completed_steps` 和 `total_steps`。查询到 `succeeded` 且有匹配的 `evidence` 才报告成功，并附作品链接（如有）。`needs_verification` 要保留待核实状态，请用户核对平台并保留任务 ID。用户要求停止后续执行时，调用 `cancel_publish_task`，随后核对各个目标的最终结果。此前已提交的作品仍保留。
+
+## 按原发布记录重新发布
+
+1. 用 `get_publish_task` 按用户给出的 `record_id` 或 `task_id` 读取原任务，核对内容标题、全部账号目标、脚本版本、`test`、`finished_at` 和 `can_retry`。`can_retry=false` 时按状态说明原因；快照过期或录制任务需重新创建，活动任务需等待结束。该字段不代表当前账号、配额和队列已通过检查。
+2. 确认用户授权覆盖原任务的全部目标。已成功和待核实的目标也会重新提交；待核实或提交结果未知时先核对平台作品，不自行重发。用户已明确要求对这条记录按原快照重新发布且范围可核对时，沿用该授权。只重发部分账号、使用新内容或最新脚本的需求，按普通发布流程准备新任务。
+3. 在 `publish` 权限下调用 `retry_publish_task`，传入原任务返回的 `id` 作为 `task_id`，原样传递确认过的 `finished_at`（保留时区和小数秒），并提供本次新意图的 8-128 字符 `idempotency_key`。服务使用原内容、脚本、变量和发布选项快照，保留 `test` 用途；不要调用 `validate_publish` 预检当前内容来替代原快照校验。
+4. 保存返回的新任务 `id`、`record_id` 和 `items[].record_info_id`，用新 `id` 调用 `get_publish_task`，按上一节逐目标核实结果。接纳不等于发布成功，原记录及作品证据保留。响应丢失时复用同一幂等键及原参数找回结果，不能另换新键补发。
+
+`publish_retry_conflict` 时重新读取原任务并核对结果变化；`publish_retry_unavailable` 时说明来源不可重发。`idempotency_conflict` 时核对原参数和已有任务，不换键绕过。账号登录、配额或队列错误按返回原因处理，不修改原脚本快照或缩减账号来绕过校验。

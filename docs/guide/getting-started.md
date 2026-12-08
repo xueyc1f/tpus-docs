@@ -38,12 +38,12 @@ sudo xattr -rd com.apple.quarantine "/Applications/Tpus.app"
 这条命令只移除下载文件的隔离属性，请仅对确认来自官方下载渠道的 `Tpus.app` 执行。
 :::
 
-安装完成后的版本升级可在 [设置中的版本与更新](./settings#检查并应用更新) 内完成。应用内更新会自动匹配当前架构（`amd64` 或 `arm64`），并通过内置公钥校验更新工件，不需要每次重新下载 DMG。
+安装完成后的版本升级可在 [设置中的版本与更新](./settings#检查并应用更新) 内完成。应用内更新会自动匹配当前架构（`amd64` 或 `arm64`），并通过内置 Ed25519 签名校验完整包，不需要每次重新下载 DMG。
 
 ### Windows 和 Linux 安装说明
 
 - **Windows**：下载对应版本的 Windows 安装包并按向导安装。当前构建的 Windows 安装包可能未附加系统代码签名，首次运行时 Windows Defender SmartScreen 可能弹出未知发布者提示；请核对下载来源为官方渠道后再继续运行。
-- **Linux**：按发行版选择 DEB、RPM、Arch 安装包，或下载便携压缩包后运行其中的 `Tpus`。新版不再提供 AppImage。所有包均内置知识服务；系统目录不可写时，按原包管理方式升级。
+- **Linux**：按发行版选择对应的 AppImage、DEB、RPM 或 Arch 安装包。使用 AppImage 时，先赋予文件可执行权限再启动。
 
 ### 准备本地浏览器
 

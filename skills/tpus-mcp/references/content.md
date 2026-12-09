@@ -10,9 +10,18 @@
 
 ## 准备图片和视频
 
-用 `upload_media` 将已选图片传入 Tpus。提交 `name` 和不带 data URI 前缀的 `base64`，解码后的上限为 8 MiB。使用 `get_job` 获取任务结果中的 `media.id`。可用 `get_media` 核对图片和正文引用地址。
+图片和视频统一先上传，再用受管媒体 ID 创建内容。客户端需要能读取用户选定的文件；工具不接受本机路径，不能把路径或外部 URL 填进 `files`、`thumbs`。
 
-视频先在 Tpus 导入，再使用返回的媒体 ID。图文需要至少一张图片，视频内容需要恰好一个视频文件。附件 `files` 和封面 `thumbs` 使用托管媒体 ID。
+1. 用 `begin_media_upload` 提交不含目录的文件名 `name`、`kind=video` 或 `image`、原始字节数 `size`。读取返回的 `transfer_id`、`chunk_bytes` 和 `expires_at`。视频上限为 1 GiB，图片为 32 MiB。
+2. 从 `offset=0` 开始按顺序调用 `write_media_chunk`，提交 `transfer_id`、`offset` 和本块原始 `base64`，不带 data URI 前缀。每块解码后为 1 字节至 `chunk_bytes`（2 MiB），按响应的 `received` 继续。不要并发写同一文件。
+3. 收齐字节后调用 `complete_media_upload`，用 `get_media_transfer` 等待终态。只有 `state=completed` 且存在 `media.id` 才能使用素材。重复完成返回已有状态；接纳分块或返回 `processing` 不能当作成功。
+4. 视频用 `create_content` 传 `type=video`、标题和 `files=[视频媒体 ID]`。封面按 `kind=image` 单独上传，将媒体 ID 放入 `thumbs`。图文用 `type=graphText`，`files` 至少包含一张图片。创建后用 `get_content` 核对附件和封面。
+
+响应丢失或出现偏移冲突时，先用 `get_media_transfer` 取得持久化 `received` 再续传。HTTP `429` 按 `Retry-After` 等待；全部 MCP 请求共用每分钟 120 次限额，正常写入不必额外逐块查询。一次上传从接纳起最多 15 分钟，最多 16 个活动传输。应用重启后未完成传输需要重新上传。
+
+不再需要上传时调用 `cancel_media_transfer` 并查询终态；`failed`、`cancelled` 或 `interrupted` 时查看 `error`，不要拿未完成结果创建内容。关闭 MCP、轮换令牌、降权或退出产品登录会取消原授权下的未完成传输，已提交完成的素材保留。
+
+小图可继续用 `upload_media`，提交 `name` 和不带 data URI 前缀的 `base64`，解码后上限为 8 MiB。用 `get_job` 获取任务结果中的 `media.id`。用 `get_media` 可核对素材和正文引用地址。
 
 ## 保存或更新内容
 
